@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="css/stylesheet.css">
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="heading">
+        <h1>CREATE ACCOUNT</h1>
+    </div>
+
+    <div class="container">
+        <div class="hero-content">
+            <div class="container2">
+
+                <form id="signupForm">
+
+                    <label for="email">Email:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="password">Password:</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                    <button type="submit">Create Account</button>
+
+                    <p id="message"></p>
+
+                    <p>
+                        Already have an account?
+                        <a href="Login.html">Login</a>
+                    </p>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword
+}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+
+const firebaseConfig = {
+
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    try {
+
+        const userCredential =
+            await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+        message.textContent = "Account created successfully!";
+
+        setTimeout(() => {
+            window.location.href = "Login.html";
+        }, 1500);
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent = error.message;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
