@@ -15,9 +15,9 @@
         <div class="hero-content">
 <div class="container2">
 <form id="loginForm">
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username"
-           placeholder="Enter username" required>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email"
+           placeholder="Enter email" required>
 
     <label for="password">Password:</label>
     <input type="password" id="password" name="password"
@@ -37,7 +37,7 @@
     </button>
 
     <p><a href="#">Forgot your password?</a></p>
-    <p>Don't have an account? <a href="#">Sign up</a></p>
+    <p>Don't have an account? <a href="signup.html">Sign up</a></p>
 </form>
 </div>
 </div>
@@ -49,6 +49,7 @@
         getAuth,
         GoogleAuthProvider,
         signInWithPopup
+        signInWithEmailAndPassword
     } from
     "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
@@ -77,6 +78,37 @@
             console.error(error);
             alert("Google login failed: " + error.message);
         }
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+
+        const userCredential =
+            await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+        alert("Login successful!");
+
+        console.log("Logged in user:", userCredential.user);
+
+        // Change this to the page you want after login
+        window.location.href = "index.html";
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Login failed: " + error.message);
+
+    }
+            
     });
 </script>
      </body>
