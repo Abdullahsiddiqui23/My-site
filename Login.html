@@ -14,23 +14,70 @@
      <div class="container">
         <div class="hero-content">
 <div class="container2">
-<form action="#" method="POST">
-<label for="username">Username:</label>
-<input type="text" id="username" name="username" placeholder="Enter username" required>
+<form id="loginForm">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username"
+           placeholder="Enter username" required>
 
-<label for="password"><font style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Password:</label>
-<input type="password" id="password" name="password" placeholder="Enter password" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password"
+           placeholder="Enter password" required>
 
-<label class="remember">
-<input type="checkbox" name="remember"> Remember me
-</label>
+    <label class="remember">
+        <input type="checkbox" name="remember">
+        Remember me
+    </label>
 
-<button type="submit">Login</button>
+    <button type="submit">Login</button>
 
-<p><a href="#">Forgot your password?</a></p>
-<p>Don't have an account? <a href="#">Sign up</a></p>
+    <p>OR</p>
+
+    <button type="button" id="googleLogin">
+        Sign in with Google
+    </button>
+
+    <p><a href="#">Forgot your password?</a></p>
+    <p>Don't have an account? <a href="#">Sign up</a></p>
 </form>
 </div>
 </div>
-</body>
+<script type="module">
+    import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+    import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup
+    } from
+    "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD7MMqGhfcPw3ah9hM_9LaGxU-3xMb_WAo",
+  authDomain: "my-website-e3c2b.firebaseapp.com",
+  projectId: "my-website-e3c2b",
+  storageBucket: "my-website-e3c2b.firebasestorage.app",
+  messagingSenderId: "161699603694",
+  appId: "1:161699603694:web:4d487da590a1c0648a7fff",
+  measurementId: "G-ZM37RJW665"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    document.getElementById("googleLogin").addEventListener("click", async () => {
+        try {
+            const result = await signInWithPopup(auth, provider);
+
+            alert("Welcome, " + result.user.displayName);
+
+            console.log("Logged in:", result.user);
+        } catch (error) {
+            console.error(error);
+            alert("Google login failed: " + error.message);
+        }
+    });
+</script>
+     </body>
 </html>
