@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f5f5, #eaeaea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      width: 380px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #e74c3c;
+      margin-bottom: 25px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .google-btn {
+      background-color: #db4437;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .divider {
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .divider:not(:empty)::before {
+      margin-right: .75em;
+    }
+
+    .divider:not(:empty)::after {
+      margin-left: .75em;
+    }
+
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .login-btn {
+      background-color: #e67e22;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .login-btn:hover {
+      background-color: #d35400;
+    }
+
+    .forgot, .signup {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #e67e22;
+      text-decoration: none;
+    }
+
+    .forgot:hover, .signup:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="login-container">
+    <h2>LOGIN ACCOUNT</h2>
+    <button class="google-btn">
+  <img src="https://i.pinimg.com/originals/68/3d/9a/683d9a1a8150ee8b29bfd25d46804605.png" alt="Google logo">
+  Sign in with Google
+</button>
+
+    <div class="divider">OR</div>
+
+    <form>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <div class="remember">
+        <input type="checkbox" id="remember">
+        <label for="remember">Remember me</label>
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <a href="#" class="forgot">Forgot your password?</a>
+    <a href="signup.html" class="signup">Don’t have an account? Sign up</a>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
